@@ -40,3 +40,24 @@ pricing, YouGig partnership owner, pilot artists.
 Turn this into an engineering plan: database schema, API routes and webhooks,
 Stripe Connect flow, Printful order flow, task breakdown for Phase 1 with
 estimates, and risks.
+
+## Decisions since first draft
+- Custom build, not WordPress: modular page editor (templates = preset module
+  layouts; modules for music, SoundCloud/Mixcloud embeds, merch, vinyl,
+  cassettes, events, Top 10, VIP posts, feed, gallery, radio, links).
+- YouGig is built by Rob and Miles: reuse its Stripe Connect, webhook and
+  refund patterns; deeper events integration and possibly shared accounts.
+- Keep the look and radio setup of the current counterculture.vip site.
+
+## Highest-risk areas: plan these first
+1. Scaling: edge-cached pre-rendered artist pages rebuilt on publish, R2 via
+   CDN for media, background job queue with dead-letter admin queue, rate
+   limits, row-level security, error tracking, tested backups.
+2. Safe onboarding: email verification + bot protection, upload quarantine
+   (type/size check, re-encode, strip metadata), limited new accounts until
+   review or Stripe identity clears, rights confirmation, impersonation guard
+   and verified badges, report queue with one-click hide.
+3. Reliable page editing: page = versioned, schema-validated module list;
+   autosaved drafts, explicit Publish, version history and restore, live
+   phone/desktop preview, conflict prompt on concurrent edits, lazy embeds
+   with fallbacks.
