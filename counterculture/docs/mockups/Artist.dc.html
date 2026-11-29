@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Artist page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0b0b0c}
+a{color:#f2f0eb}a:hover{color:#e8ff3a}
+</style>
+</helmet>
+<div style="background: #0b0b0c; color: #f2f0eb; font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+  <header style="border-bottom: 1px solid #2a2a2e">
+    <nav aria-label="Main" style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+      <a href="Main.dc.html" style="font-family: 'Archivo Black', sans-serif; font-size: 20px; letter-spacing: 0.04em; text-decoration: none">COUNTERCULTURE</a>
+      <span style="flex: 1 1 auto"></span>
+      <a href="#" style="font-size: 15px; color: #a6a39b; text-decoration: none">Cart (0)</a>
+    </nav>
+  </header>
+
+  <section style="background: {{accent}}; color: #0b0b0c">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 96px 24px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px">
+      <span style="width: 148px; height: 148px; border-radius: 4px; background: #0b0b0c; color: {{accent}}; display: flex; align-items: center; justify-content: center; font-family: 'Archivo Black', sans-serif; font-size: 52px">OP</span>
+      <div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em">DJ / PRODUCER · NAARM</span>
+        <h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(56px, 9vw, 128px); line-height: 0.9; text-transform: uppercase">[Artist]</h1>
+        <span style="font-size: 16px">Jungle · drum &amp; bass · halftime</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" style="min-height: 48px; padding: 0 22px; background: #0b0b0c; color: #f2f0eb; border: 0; border-radius: 4px; font: 700 15px Inter, sans-serif; cursor: pointer">Follow</button>
+        <button type="button" style="min-height: 48px; padding: 0 22px; background: transparent; color: #0b0b0c; border: 1px solid #0b0b0c; border-radius: 4px; font: 600 15px Inter, sans-serif; cursor: pointer">Share</button>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Artist sections" style="border-bottom: 1px solid #2a2a2e; position: sticky; top: 0; background: #0b0b0c">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 15px; font-weight: 600">
+      <a href="#music" style="padding: 16px 0; text-decoration: none; border-bottom: 2px solid {{accent}}">Music</a>
+      <a href="#merch" style="padding: 16px 0; text-decoration: none; color: #a6a39b">Merch</a>
+      <a href="#mixes" style="padding: 16px 0; text-decoration: none; color: #a6a39b">Mixes</a>
+      <a href="#shows" style="padding: 16px 0; text-decoration: none; color: #a6a39b">Shows</a>
+      <a href="#about" style="padding: 16px 0; text-decoration: none; color: #a6a39b">About</a>
+    </div>
+  </nav>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px">
+    <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+      <section id="music" aria-labelledby="music-h" style="display: flex; flex-direction: column; gap: 16px">
+        <h2 id="music-h" style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 28px">Latest release</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 20px; background: #151517; border: 1px solid #2a2a2e; border-radius: 4px">
+          <span style="width: 200px; aspect-ratio: 1; background: #1f2a12; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #8d8a82">[Cover art]</span>
+          <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <span style="font-size: 13px; color: #a6a39b">EP · 4 tracks · 2026</span>
+            <span style="font-family: 'Archivo Black', sans-serif; font-size: 30px; line-height: 1">[Release title]</span>
+            <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+              <sc-for list="{{tracks}}" as="t" hint-placeholder-count="4">
+                <li style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid #2a2a2e">
+                  <button type="button" aria-label="Play preview" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #f2f0eb; background: transparent; color: #f2f0eb; display: flex; align-items: center; justify-content: center; cursor: pointer">
+                    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z" fill="currentColor"></path></svg>
+                  </button>
+                  <span style="flex: 1 1 auto; font-size: 15px">{{t.name}}</span>
+                  <span style="font-size: 14px; color: #a6a39b">{{t.len}}</span>
+                </li>
+              </sc-for>
+            </ol>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+              <button type="button" style="min-height: 48px; padding: 0 22px; background: {{accent}}; color: #0b0b0c; border: 0; border-radius: 4px; font: 700 15px Inter, sans-serif; cursor: pointer">Buy download · A$10</button>
+              <span style="font-size: 13px; color: #a6a39b">WAV + MP3 · A$9.50 goes to the artist</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="merch" aria-labelledby="merch-h" style="display: flex; flex-direction: column; gap: 16px">
+        <h2 id="merch-h" style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 28px">Merch</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px">
+          <sc-for list="{{merch}}" as="m" hint-placeholder-count="3">
+            <a href="#" style="display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #151517; border: 1px solid #2a2a2e; border-radius: 4px; text-decoration: none">
+              <span style="aspect-ratio: 4 / 5; background: #222226; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #8d8a82">[Mockup]</span>
+              <span style="font-weight: 600">{{m.title}}</span>
+              <span style="font-size: 14px; color: #a6a39b">{{m.price}}</span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+
+      <section id="mixes" aria-labelledby="mixes-h" style="display: flex; flex-direction: column; gap: 16px">
+        <h2 id="mixes-h" style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 28px">Counterculture Radio sessions</h2>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 20px; background: #151517; border: 1px solid #2a2a2e; border-radius: 4px">
+          <button type="button" aria-label="Play mix" style="width: 56px; height: 56px; border-radius: 50%; border: 0; background: {{accent}}; color: #0b0b0c; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z" fill="currentColor"></path></svg>
+          </button>
+          <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-weight: 600">[Mix title] · Saturday Session</span>
+            <span style="font-size: 14px; color: #a6a39b">62 min · aired [date]</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+      <section id="about" aria-labelledby="about-h" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 id="about-h" style="margin: 0; font-size: 13px; letter-spacing: 0.14em; color: #a6a39b">ABOUT</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6">[Short artist bio, written by the artist in Artist Studio.]</p>
+      </section>
+      <section id="shows" aria-labelledby="shows-h" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 id="shows-h" style="margin: 0; font-size: 13px; letter-spacing: 0.14em; color: #a6a39b">SHOWS</h2>
+        <a href="#" style="display: flex; flex-direction: column; gap: 2px; padding: 14px; border: 1px solid #2a2a2e; border-radius: 4px; text-decoration: none">
+          <span style="font-weight: 600">[Date] · [Venue]</span>
+          <span style="font-size: 14px; color: #a6a39b">Tickets on YouGig &#8594;</span>
+        </a>
+      </section>
+      <section aria-labelledby="links-h" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 id="links-h" style="margin: 0; font-size: 13px; letter-spacing: 0.14em; color: #a6a39b">ELSEWHERE</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #2a2a2e; border-radius: 4px; text-decoration: none; font-size: 14px">Instagram</a>
+          <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #2a2a2e; border-radius: 4px; text-decoration: none; font-size: 14px">SoundCloud</a>
+          <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #2a2a2e; border-radius: 4px; text-decoration: none; font-size: 14px">Bandcamp</a>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#e8ff3a","options":["#e8ff3a","#ff7a45","#8fb3ff","#c9c4b8"]},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#e8ff3a',
+      tracks: [
+        { name: '[Track one]', len: '5:12' },
+        { name: '[Track two]', len: '4:48' },
+        { name: '[Track three]', len: '6:03' },
+        { name: '[Track four]', len: '5:30' }
+      ],
+      merch: [
+        { title: 'Oversized tee', price: 'A$59.95' },
+        { title: 'Hoodie', price: 'A$89.95' },
+        { title: 'Art print A3', price: 'A$35.00' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
