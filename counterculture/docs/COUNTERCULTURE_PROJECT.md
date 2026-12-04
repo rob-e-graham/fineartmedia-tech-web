@@ -1,6 +1,6 @@
 # COUNTERCULTURE: full project brief
 
-Last updated: 29 November 2026
+Last updated: 4 December 2026
 Owner: Rob (Counterculture). YouGig co-built by Rob and Miles.
 Purpose: a single document to keep Codex and collaborators up to date.
 
@@ -33,7 +33,7 @@ Radio, YouGig events and a paid VIP blog. Lowest practical fees for artists.
 | --- | --- |
 | Current counterculture.vip | Live radio show site. Look and radio setup are good and should carry over. Not yet reviewed in code. |
 | Current store | Square checkout with Printful fulfilment. Stays live until the new checkout is proven. |
-| YouGig | Events and ticketing platform built by Rob and Miles, on Stripe Connect. Reuse its payments patterns. |
+| YouGig | Separate events platform built by Rob and Miles. Not part of this project: no shared Stripe account, accounts or code. Counterculture may link to events listed there. |
 | `counterculture/` (this repo) | Static Astro 5 + TypeScript site: editorial home, artist directory, reusable artist profile, Shop/Music/Radio/Events/Join/About. Typed content schemas, build-time checks (duplicate IDs/slugs, broken references, https and approved hosts only, artwork alt text and credit). Sample data only. Builds clean. |
 | Cloudflare Pages | Existing project deploys fineartmedia.tech as raw files. A separate Pages project is needed for COUNTERCULTURE (root `counterculture`, build `npm run build`, output `dist`). |
 
@@ -105,12 +105,12 @@ onboarding, only when they first sell).
 ### Events (YouGig)
 - Events module on profiles showing real YouGig events.
 - VIP early-access ticket links, Top 10 referral links, ticket + merch/tape bundles.
-- Possible shared accounts and one Stripe account per artist across both platforms.
 - Ticket revenue stays YouGig's and the promoter's.
 
 ## 4. Money
 
 ### Payments model
+- **Stripe account: Rob's personal Stripe account** (decided 4 Dec 2026). Not YouGig's.
 - Stripe Checkout on the platform account; separate charges and transfers so
   one cart can hold several artists.
 - Artists on Stripe Express connected accounts with Stripe-hosted identity checks.
@@ -163,7 +163,7 @@ poor fit for per-artist modular pages).
 | Payments | Stripe Checkout, Connect, Subscriptions |
 | Merch | Printful API, one Counterculture store |
 | Jobs | Queue for audio, mockups, orders, payouts, email |
-| Events | YouGig (reuse patterns; API or shared accounts) |
+| Events | Links out to event listings (YouGig or elsewhere); no shared code or accounts |
 
 Core records: Artist, Page (versioned module JSON), Product/Variant,
 Release/Track, Digital art, Physical campaign, VIP tier/post/subscription,
@@ -205,14 +205,13 @@ YouTube, photo grid, vertical video feed, fully customised.
 - [ ] Payout hold period
 - [ ] Dubplate, cassette and vinyl suppliers and prices
 - [ ] VIP tiers: fixed or artist-set
-- [ ] Shared codebase/accounts with YouGig, or API link
 - [ ] Pilot artists (5)
 - [ ] Design service pricing
 - [ ] Legal: artist agreement, marketplace terms, privacy, GST, consumer law (Australian adviser)
 
 ## 10. Ask for Codex
 
-1. Review YouGig's Stripe Connect, webhook and refund code and propose what to reuse.
+1. Plan Stripe on Rob's personal Stripe account (not YouGig's): Checkout, webhooks, refunds, later Connect payouts.
 2. Produce the database schema (SQL + row-level security policies).
 3. Define the page module JSON schema and versioning.
 4. List API routes and webhook handlers for Phases 1–3.
