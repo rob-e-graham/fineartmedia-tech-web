@@ -2,4 +2,4 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; frame-src https://w.soundcloud.com https://player-widget.mixcloud.com https://www.mixcloud.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; media-src https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'

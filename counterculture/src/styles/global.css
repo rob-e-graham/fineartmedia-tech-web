@@ -44,3 +44,34 @@ section + section { margin-top: 48px; }
 ul.plain { list-style: none; padding: 0; margin: 0; }
 ul.plain li { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: center; }
 footer.site { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .85rem; }
+
+/* Artist page */
+.artist { --artist: var(--accent); }
+.artist-hero { background: var(--artist); color: var(--accent-ink); border-radius: var(--radius); padding: 64px 24px 24px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; margin-bottom: 8px; }
+.artist-hero h1 { margin: 0; }
+.artist-hero p { margin: 0; }
+.hero-text { flex: 999 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.hero-kicker { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.avatar { width: 148px; height: 148px; border-radius: var(--radius); background: var(--accent-ink); color: var(--artist); display: grid; place-items: center; font-family: var(--display); font-size: 3rem; overflow: hidden; flex: none; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.artist-tabs { display: flex; flex-wrap: wrap; gap: 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 32px; position: sticky; top: 56px; background: var(--bg); z-index: 4; }
+.artist-tabs a { padding: 14px 0; text-decoration: none; font-weight: 600; color: var(--muted); }
+.artist-tabs a:hover { color: var(--text); }
+.artist-body { display: flex; flex-wrap: wrap; gap: 40px; }
+.artist-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 48px; }
+.artist-main section + section { margin-top: 0; }
+.artist-side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.side-h { font-family: var(--font); font-size: .8rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.small { font-size: .85rem; }
+.embeds { display: flex; flex-direction: column; gap: 16px; }
+.embed { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.embed iframe { display: block; width: 100%; border: 0; border-radius: 2px; background: #000; }
+.embed figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 10px; font-size: .9rem; }
+.embed figcaption span { font-weight: 600; }
+.merch-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.merch-card { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; }
+.merch-img { aspect-ratio: 4 / 5; background: #222226; border-radius: var(--radius); display: grid; place-items: center; overflow: hidden; }
+.merch-img img { width: 100%; height: 100%; object-fit: cover; }
+.merch-title { font-weight: 600; }
+.merch-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .9rem; }
+.merch-card .btn { justify-content: center; }

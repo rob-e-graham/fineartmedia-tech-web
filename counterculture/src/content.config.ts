@@ -5,7 +5,8 @@ export const SCHEMA_VERSION = 1;
 
 /** Only https links to approved services are published. */
 const APPROVED_HOSTS = [
-  'bandcamp.com', 'spotify.com', 'apple.com', 'soundcloud.com', 'youtube.com',
+  'bandcamp.com', 'spotify.com', 'apple.com', 'soundcloud.com', 'youtube.com', 'youtu.be',
+  'mixcloud.com', 'vimeo.com',
   'instagram.com', 'tiktok.com', 'facebook.com', 'square.site', 'squareup.com',
   'yougig.com', 'yougig.com.au', 'counterculture.vip',
 ];
@@ -19,7 +20,7 @@ const status = z.enum(['draft', 'approved', 'published', 'withdrawn']);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
 const artists = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/artists' }),
+  loader: glob({ pattern: '[!_]*.md', base: './src/content/artists' }),
   schema: ({ image }) => z.object({
     schemaVersion: z.literal(SCHEMA_VERSION),
     artistId: z.string().regex(/^art_[a-z0-9]{6,}$/),
@@ -34,6 +35,14 @@ const artists = defineCollection({
     image: image().optional(),
     imageAlt: z.string().optional(),
     imageCredit: z.string().optional(),
+    /** Page accent colour, e.g. #e8ff3a. */
+    accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#e8ff3a'),
+    /** Players shown on the page, in order. Only these providers can be embedded. */
+    embeds: z.array(z.object({
+      provider: z.enum(['soundcloud', 'mixcloud', 'youtube']),
+      title: z.string(),
+      url: approvedUrl,
+    })).default([]),
     links: z.array(z.object({
       kind: z.enum(['listen', 'shop', 'social', 'events', 'website']),
       label: z.string(),
@@ -52,6 +61,11 @@ const products = defineCollection({
     artistId: z.string(),
     title: z.string(),
     status,
+    /** Photo or mockup in public/merch/, e.g. /merch/static-coast-tee.jpg */
+    image: z.string().regex(/^\/merch\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/).optional(),
+    imageAlt: z.string().optional(),
+    colour: z.string().optional(),
+    sizes: z.array(z.string()).default([]),
     currency: z.literal('AUD'),
     priceMinor: z.number().int().nonnegative(),
     provider: z.literal('square'),
