@@ -99,7 +99,7 @@ footer a{color:var(--gold);text-decoration:none}
 </div>
 
   <div class="controls" id="controls" style="display:none">
-  <button class="ctrl-btn primary" onclick="loadRandom()">Meet another object</button>
+  <button class="ctrl-btn primary" id="meetAnother" onclick="loadRandom()">Meet another object</button>
   <a class="ctrl-btn" id="browseIndexLink" href="#" target="_blank" rel="noopener">Browse all AUXIO pages</a>
   <a class="ctrl-btn" href="/archai.html">Search collections</a>
 </div>
@@ -108,7 +108,7 @@ footer a{color:var(--gold);text-decoration:none}
   <h2>What is this?</h2>
   <p>AUXIO is the visitor-facing demonstration of ARCHAI — sovereign AI infrastructure that supports conversations with cultural objects using verified source data. Responses are grounded in the available record and designed to acknowledge uncertainty. Local inference runs on a single Mac Studio in Melbourne.</p>
   <p>Each object answers from its <strong style="color:var(--fg)">Obtext</strong> (Object Context) — a structured data format containing only verified metadata. When you ask something outside its record, it says so.</p>
-  <p><span id="liveCountCopy">The live object count is loading</span> from the wider ARCHAI research corpus of 19 connected museum, heritage, public-art, and cultural-data sources. Published AUXIO pages pass the current media-availability and rights gates; every page retains its source, attribution, and item-level legal status. Source inclusion does not imply institutional partnership or endorsement.</p>
+  <p><span id="liveCountCopy">The live object count is loading</span> from the public AUXIO manifest. This count is separate from the research index and connected public search collections. Published AUXIO pages pass the current media-availability and rights gates; every page retains its source, attribution, and item-level legal status. Source inclusion does not imply institutional partnership or endorsement.</p>
 
   <h2 style="margin-top:2rem">Obtext format</h2>
   <div class="obtext-block">{
@@ -149,8 +149,9 @@ const API_ENDPOINTS = window.location.protocol === 'https:'
     ];
 
 let API_BASE = null;
-// Fallback manifest — verified-image pages
-let PAGES = Array.from({length: 1519}, (_, i) => i + 1);
+// Only the current rights-gated manifest may select object IDs.
+let PAGES = [];
+let manifestReady = false;
 
 async function fetchWithTimeout(url, timeoutMs = 4000, options = {}) {
   const controller = new AbortController();
@@ -175,24 +176,25 @@ async function discoverBackend() {
 async function loadManifest() {
   try {
     const r = await fetchWithTimeout(API_BASE + '/api/aux-manifest', 3000);
-    if (r.ok) { const d = await r.json(); if (d.pages && d.pages.length) PAGES = d.pages; }
+    if (r.ok) { const d = await r.json(); if (Array.isArray(d.pages) && d.pages.every(n => Number.isSafeInteger(n) && n > 0)) { PAGES = [...new Set(d.pages)]; manifestReady = true; } }
   } catch {}
 }
 
 function setStatus(online) {
   document.getElementById('statusDot').className = 'dot ' + (online ? 'online' : 'offline');
   document.getElementById('statusText').textContent = online
-    ? 'Collection intelligence online — ' + PAGES.length + ' objects with rights-gated images'
+    ? manifestReady ? 'Collection intelligence online — ' + PAGES.length.toLocaleString() + ' rights-gated object pages' : 'Backend online — live object manifest unavailable'
     : 'Backend offline — the Mac Studio may be sleeping';
   const liveCountCopy = document.getElementById('liveCountCopy');
   if (liveCountCopy) {
     liveCountCopy.textContent = online
-      ? PAGES.length + ' live object pages are currently conversational'
+      ? manifestReady ? PAGES.length.toLocaleString() + ' rights-gated object pages listed' : 'The live object page count is unavailable'
       : 'The live object count is unavailable while the backend is offline';
   }
 }
 
 function loadRandom() {
+  if (!manifestReady || !PAGES.length) return;
   const n = PAGES[Math.floor(Math.random() * PAGES.length)];
   const page = 'NFC' + String(n).padStart(3, '0') + '.html';
   const frame = document.getElementById('objectFrame');
@@ -206,8 +208,13 @@ function loadRandom() {
   const online = await discoverBackend();
   if (online) await loadManifest();
   setStatus(online);
-  if (online) {
+  if (online && manifestReady && PAGES.length) {
     loadRandom();
+  } else if (online) {
+    document.getElementById('objectFrame').innerHTML = '<div class="offline"><p class="offline-msg">The live object manifest is temporarily unavailable or empty. Browse the collection index or try again later.</p></div>';
+    document.getElementById('browseIndexLink').href = API_BASE + '/aux/index.html';
+    document.getElementById('meetAnother').style.display = 'none';
+    document.getElementById('controls').style.display = 'flex';
   } else {
     document.getElementById('objectFrame').innerHTML =
       '<div class="offline">' +
