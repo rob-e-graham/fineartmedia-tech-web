@@ -1,0 +1,21 @@
+---
+import { playerFor, type Provider } from '../lib/embeds';
+interface Props { provider: Provider; url: string; title: string; accent?: string }
+const { provider, url, title, accent } = Astro.props;
+const player = playerFor(provider, url, accent);
+const names = { soundcloud: 'SoundCloud', mixcloud: 'Mixcloud', youtube: 'YouTube' } as const;
+---
+<figure class="embed">
+  {player ? (
+    <iframe
+      src={player.src}
+      title={`${title} on ${names[provider]}`}
+      loading="lazy"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"
+      style={player.aspect ? `aspect-ratio:${player.aspect};height:auto` : `height:${player.height}px`}
+      allowfullscreen
+    ></iframe>
+  ) : null}
+  <figcaption><span>{title}</span> <a href={url} rel="noopener">Open on {names[provider]}</a></figcaption>
+</figure>

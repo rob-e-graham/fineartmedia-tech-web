@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import Embed from '../../components/Embed.astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { catalog, artistBundle, formatPrice, formatEventDate, type Artist } from '../../lib/catalog';
+
+export async function getStaticPaths() {
+  const { artists } = await catalog();
+  return artists.map((artist) => ({ params: { slug: artist.data.slug }, props: { artist } }));
+}
+const { artist } = Astro.props as { artist: Artist };
+const a = artist.data;
+const { Content } = await render(artist);
+const { products, events } = await artistBundle(a.artistId);
+const listen = a.links.filter((l) => l.kind === 'listen');
+const other = a.links.filter((l) => l.kind !== 'listen');
+const initials = a.displayName.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const sections = [
+  a.embeds.length || listen.length ? ['music', 'Music & mixes'] : null,
+  products.length ? ['merch', 'Merch'] : null,
+  events.length ? ['shows', 'Shows'] : null,
+  ['about', 'About'],
+].filter(Boolean) as [string, string][];
+---
+<Base title={a.displayName} description={a.tagline}>
+  <div class="artist" style={`--artist:${a.accent}`}>
+    {a.sample && <p class="notice">Sample profile for template testing. Not a real artist.</p>}
+    <header class="artist-hero">
+      <div class="avatar">
+        {a.image
+          ? <Image src={a.image} alt={a.imageAlt ?? ''} width={296} height={296} />
+          : <span aria-hidden="true">{initials}</span>}
+      </div>
+      <div class="hero-text">
+        <p class="hero-kicker">{[a.location, ...a.genres].filter(Boolean).join(' · ')}</p>
+        <h1>{a.displayName}</h1>
+        <p>{a.tagline}</p>
+      </div>
+    </header>
+
+    <nav class="artist-tabs" aria-label={`${a.displayName} sections`}>
+      {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <div class="artist-body">
+      <div class="artist-main">
+        {(a.embeds.length > 0 || listen.length > 0) && (
+          <section id="music" aria-labelledby="music-h">
+            <h2 id="music-h">Music &amp; mixes</h2>
+            <div class="embeds">
+              {a.embeds.map((e) => <Embed provider={e.provider} url={e.url} title={e.title} accent={a.accent} />)}
+            </div>
+            {listen.length > 0 && (
+              <div class="actions">{listen.map((l) => <a class="btn" href={l.url} rel="noopener">{l.label}</a>)}</div>
+            )}
+          </section>
+        )}
+
+        {products.length > 0 && (
+          <section id="merch" aria-labelledby="merch-h">
+            <h2 id="merch-h">Merch</h2>
+            <div class="merch-grid">
+              {products.map((p) => (
+                <a class="merch-card" href={p.checkoutUrl} rel="noopener">
+                  <span class="merch-img">
+                    {p.image
+                      ? <img src={p.image} alt={p.imageAlt ?? p.title} loading="lazy" width="600" height="750" />
+                      : <span class="muted">Photo coming soon</span>}
+                  </span>
+                  <span class="merch-title">{p.title}</span>
+                  <span class="merch-meta"><span>{formatPrice(p.priceMinor, p.currency)}</span><span>{[p.colour, p.sizes.join(' ')].filter(Boolean).join(' · ')}</span></span>
+                  <span class="btn primary">Buy</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {events.length > 0 && (
+          <section id="shows" aria-labelledby="shows-h">
+            <h2 id="shows-h">Shows</h2>
+            <ul class="plain">{events.map((e) => (
+              <li><span><strong>{e.title}</strong> <span class="muted">· {e.venue} · {formatEventDate(e.startsAt, e.timezone)}</span></span>
+              <a class="btn" href={e.ticketUrl} rel="noopener">Tickets on YouGig</a></li>
+            ))}</ul>
+          </section>
+        )}
+      </div>
+
+      <aside class="artist-side">
+        <section id="about" aria-labelledby="about-h">
+          <h2 id="about-h" class="side-h">About</h2>
+          <div class="prose"><Content /></div>
+          {a.image && a.imageCredit && <p class="muted small">Photo: {a.imageCredit}</p>}
+        </section>
+        {other.length > 0 && (
+          <section aria-labelledby="links-h">
+            <h2 id="links-h" class="side-h">Elsewhere</h2>
+            <div class="actions">{other.map((l) => <a class="btn" href={l.url} rel="noopener">{l.label}</a>)}</div>
+          </section>
+        )}
+      </aside>
+    </div>
+  </div>
+</Base>

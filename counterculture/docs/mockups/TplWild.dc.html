@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Template: fully customised</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=VT323&amp;family=Inter:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#00f5d4}a:hover{color:#fee440}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: VT323, monospace; font-size: 22px; color: #fff; padding: 24px 16px 72px; background-color: #120024; background-image: radial-gradient(#fee440 1.5px, transparent 1.6px), radial-gradient(#f15bb5 1.5px, transparent 1.6px), repeating-conic-gradient(#1b0036 0 25%, #2a0050 0 50%); background-size: 40px 40px, 40px 40px, 80px 80px; background-position: 0 0, 20px 20px, 0 0">
+  <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #0b0b0c; font: 700 13px Inter, sans-serif; letter-spacing: 0.06em"><span>COUNTERCULTURE</span><span style="color: #a6a39b">Report · Counterculture header stays on every page</span></div>
+
+    <div style="padding: 10px 0; background: #fee440; color: #120024; font-family: Bungee, sans-serif; font-size: 22px; white-space: nowrap; overflow: hidden; transform: rotate(-1.5deg)">&#9733; NEW EP TIDAL STATIC OUT NOW &#9733; DUBPLATES CUT TO ORDER &#9733; NIGHT BUS TAPE VOL. 2 &#9733; 6 DEC COLLINGWOOD &#9733;</div>
+
+    <section style="position: relative; border: 4px solid #00f5d4; box-shadow: 8px 8px 0 #f15bb5; background: #000">
+      <div style="aspect-ratio: 16 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: radial-gradient(circle at 50% 50%, #3a0ca3 0, #000 70%)">
+        <h1 style="margin: 0; font-family: Bungee, sans-serif; font-size: clamp(48px, 10vw, 120px); line-height: 0.9; color: #fee440; text-shadow: 4px 4px 0 #f15bb5, 8px 8px 0 #00f5d4">VANTA LOOP</h1>
+        <span style="font-size: 18px; color: #c9c6be">[YouTube video playing behind the header, muted until pressed]</span>
+        <button type="button" style="min-height: 48px; padding: 0 22px; background: #f15bb5; color: #fff; border: 3px solid #fff; font: 400 24px VT323, monospace; cursor: pointer">&#9654; UNMUTE VIDEO</button>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section style="flex: 1 1 300px; min-width: 0; padding: 16px; background: #fee440; color: #120024; border: 4px solid #120024; transform: rotate(-2deg); display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: Bungee, sans-serif; font-size: 22px">TOP 10 CREW</span>
+        <span>1. Kilnhouse &#9829;</span><span>2. Moss &amp; Rail</span><span>3. Sub Tenant</span><span>4. Low Orbit</span><span>5. Counterculture</span>
+        <a href="#" style="color: #120024">see all 10 &#8594;</a>
+      </section>
+
+      <section style="flex: 2 1 420px; min-width: 0; padding: 16px; background: rgba(0,0,0,0.75); border: 4px dashed #00f5d4; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: Bungee, sans-serif; font-size: 22px; color: #00f5d4">NOW SPINNING</span>
+        <div style="display: flex; align-items: center; gap: 14px">
+          <button type="button" aria-label="Play" style="width: 56px; height: 56px; border-radius: 50%; border: 3px solid #fee440; background: #f15bb5; color: #fff; font-size: 20px; cursor: pointer">&#9654;</button>
+          <span>Tidal Static · 5:12 · <a href="#">buy A$2</a></span>
+        </div>
+        <div style="height: 64px; background: #1d1d20; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #a6a39b">[Mixcloud: Saturday Session 031]</div>
+      </section>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px">
+      <sc-for list="{{stickers}}" as="s" hint-placeholder-count="4">
+        <a href="#" style="display: flex; flex-direction: column; gap: 6px; padding: 16px; background: {{s.bg}}; color: #120024; border: 4px solid #120024; transform: rotate({{s.rot}}); text-decoration: none; box-shadow: 6px 6px 0 #000">
+          <span style="font-family: Bungee, sans-serif; font-size: 18px">{{s.kind}}</span>
+          <span style="font-size: 24px">{{s.title}}</span>
+          <span style="font-size: 22px">{{s.price}}</span>
+        </a>
+      </sc-for>
+    </div>
+
+    <section style="padding: 16px; background: #000; border: 4px solid #fee440; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: Bungee, sans-serif; font-size: 22px; color: #fee440">VIP ZONE &#128274;</span>
+      <span>Unreleased dubs, stems and secret gig links. From A$3 a month.</span>
+      <button type="button" style="align-self: flex-start; min-height: 48px; padding: 0 22px; background: #fee440; color: #120024; border: 0; font: 400 24px VT323, monospace; cursor: pointer">JOIN THE CREW</button>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      stickers: [
+        { kind: 'DUBPLATE', title: 'Tidal Static 12" · 1 of 1', price: 'A$[PRICE]', bg: '#00f5d4', rot: '-3deg' },
+        { kind: 'TAPE', title: 'Night Bus Vol. 2', price: 'A$[PRICE]', bg: '#f15bb5', rot: '2deg' },
+        { kind: 'MERCH', title: 'Oversized tee', price: 'A$59.95', bg: '#fee440', rot: '-1deg' },
+        { kind: 'GIG', title: 'Sat 6 Dec · Collingwood', price: 'Tickets on YouGig', bg: '#9b5de5', rot: '3deg' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
