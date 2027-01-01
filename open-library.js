@@ -31,12 +31,54 @@ const E=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e
 function link(r,label='Museum record ↗'){const u=new URL(r.url);if(u.protocol!=='https:'||u.hostname!==institutions[r.source].host)throw Error('Unverified source');const a=E('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}
 const list=document.querySelector('#records'),query=document.querySelector('#query'),select=document.querySelector('#institution'),status=document.querySelector('#status'),related=document.querySelector('#related'),answer=document.querySelector('#answer');
 let topic='';
+const policies={
+ aic:'https://api.artic.edu/docs/',
+ cma:'https://www.clevelandart.org/open-access',
+ met:'https://www.metmuseum.org/policies/frequently-asked-questions-image-and-data-resources',
+ nga:'https://www.nga.gov/artworks/free-images-and-open-access'
+};
+const picked=new Map(), evidence=document.querySelector('#evidence-panel'), comparison=document.querySelector('#compare-panel');
+const key=r=>r.source+':'+r.id;
+const evidenceFields=r=>[
+ ['Holding institution',institutions[r.source].name],
+ ['Catalogue record ID',r.id],
+ ['Accession number',r.accession||'Not present in reviewed metadata'],
+ ['Recorded title',r.title],
+ ['Recorded creator',r.creator||'Not present in reviewed metadata'],
+ ['Recorded date',r.date||'Not present in reviewed metadata'],
+ ['Recorded material',r.material||'Not present in reviewed metadata'],
+ ['Metadata reuse basis',r.license],
+ ['Source review date','29 December 2026'],
+ ['Provenance / ownership history','Not included in this reviewed metadata; consult the original catalogue'],
+ ['Media and cultural permissions','No image or recording included. Media reuse and cultural permissions are not inferred from metadata rights.']
+];
+function fieldList(r){const dl=E('dl');for(const [label,value] of evidenceFields(r))dl.append(E('dt',label),E('dd',value));return dl;}
+function sourcePolicy(r){const a=E('a','Institution metadata policy ↗');a.href=policies[r.source];a.target='_blank';a.rel='noopener noreferrer';return a;}
+function sourceLinks(r){const p=E('p',undefined,'source-record-links');p.append(link(r,'Original museum record ↗'),sourcePolicy(r));return p;}
+function citationDownload(rows){const b=E('button','Download source citations');b.type='button';b.addEventListener('click',()=>{
+ const contents=rows.map(r=>institutions[r.source].name+'. '+r.title+'. Catalogue ID '+r.id+(r.accession?' · Accession '+r.accession:'')+'. '+r.url+'\nMetadata reviewed 29 December 2026. Metadata only; provenance and media rights not determined.').join('\n\n');
+ const url=URL.createObjectURL(new Blob([contents+'\n'],{type:'text/plain;charset=utf-8'}));const a=E('a');a.href=url;a.download='open-library-source-citations.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });return b;}
+function closePanel(panel,trigger){const b=E('button','Close');b.type='button';b.addEventListener('click',()=>{panel.hidden=true;if(trigger?.isConnected)trigger.focus();else query.focus();});return b;}
+function showEvidence(r,trigger){evidence.replaceChildren(E('h3','Evidence · '+r.title),E('p','Values are recorded source facts, not an independent attribution or provenance determination.'),fieldList(r),sourceLinks(r),citationDownload([r]),closePanel(evidence,trigger));evidence.hidden=false;evidence.focus();evidence.scrollIntoView({block:'nearest'});}
+function syncChoice(){
+ const n=picked.size;document.querySelector('#selection-status').textContent=n+' of 2 selected';
+ document.querySelector('#compare-show').disabled=n!==2;document.querySelector('#compare-clear').disabled=!n;
+ for(const b of document.querySelectorAll('[data-compare-key]')){const has=picked.has(b.dataset.compareKey);b.setAttribute('aria-pressed',String(has));b.textContent=has?'Selected for comparison':'Select for comparison';b.disabled=n===2&&!has;}
+}
+function toggleChoice(r){const k=key(r);if(picked.has(k))picked.delete(k);else if(picked.size<2)picked.set(k,r);comparison.hidden=true;syncChoice();}
+function showCompare(){if(picked.size!==2)return;comparison.replaceChildren(E('h3','Compare two source records'),E('p','Side-by-side factual comparison. Similarities are catalogue characteristics, not claims of influence or contact. Missing values remain missing.'));
+ const grid=E('div',undefined,'compare-grid');for(const r of picked.values()){const c=E('article',undefined,'compare-card');c.append(E('h4',r.title),fieldList(r),sourceLinks(r));grid.append(c);}
+ comparison.append(grid,citationDownload([...picked.values()]),closePanel(comparison,document.querySelector('#compare-show')));comparison.hidden=false;comparison.focus();comparison.scrollIntoView({block:'nearest'});
+}
+document.querySelector('#compare-show').addEventListener('click',showCompare);
+document.querySelector('#compare-clear').addEventListener('click',()=>{picked.clear();comparison.hidden=true;syncChoice();});
 function render(){
-  related.hidden=true;list.replaceChildren();
+  related.hidden=true;evidence.hidden=true;list.replaceChildren();
   const rows=match(query.value,records.filter(r=>(!select.value||r.source===select.value)&&(!topic||r.topic===topic)));
   status.textContent=rows.length+' of '+records.length+' source-checked records · metadata only';
   if(!rows.length){list.append(E('p','No verified match in this small preview. Clear the filters or use a different term.','empty'));return;}
-  for(const r of rows){const card=E('article',undefined,'card');card.append(E('span',institutions[r.source].name,'source'),E('h3',r.title),E('p',[r.creator||'Creator not recorded',r.date,r.material].join(' · '),'details'),E('p','Record '+r.id+(r.accession?' · Accession '+r.accession:''),'meta'),E('span',r.license,'badge'));const buttons=E('div',undefined,'buttons'),b=E('button','Related records');b.type='button';b.addEventListener('click',()=>showRelated(r));buttons.append(link(r),b);card.append(buttons);list.append(card);}
+  for(const r of rows){const card=E('article',undefined,'card');card.append(E('span',institutions[r.source].name,'source'),E('h3',r.title),E('p',[r.creator||'Creator not recorded',r.date,r.material].join(' · '),'details'),E('p','Record '+r.id+(r.accession?' · Accession '+r.accession:''),'meta'),E('span',r.license,'badge'));const buttons=E('div',undefined,'buttons'),b=E('button','Related records');b.type='button';b.addEventListener('click',()=>showRelated(r));const inspect=E('button','Inspect evidence');inspect.type='button';inspect.addEventListener('click',()=>showEvidence(r,inspect));const selectRecord=E('button','Select for comparison');selectRecord.type='button';selectRecord.dataset.compareKey=key(r);selectRecord.addEventListener('click',()=>toggleChoice(r));buttons.append(link(r),inspect,b,selectRecord);card.append(buttons);list.append(card);}syncChoice();
 }
 function showRelated(r){
  related.replaceChildren();
